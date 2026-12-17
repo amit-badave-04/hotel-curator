@@ -1,7 +1,7 @@
 # hotel-curator API image: FastAPI + ONNX Runtime, no PyTorch (ADR 007).
 # Build context: repository root. Runs as a non-root user.
 
-FROM python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704 AS build
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -22,7 +22,7 @@ RUN --mount=type=secret,id=extra_ca,required=false \
     with-extra-ca uv sync --frozen --no-dev --extra postgres --extra sentry \
         --no-editable
 
-FROM python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 # Production builds pass REQUIRE_MODEL=1: the image then cannot be built
 # unless the served weights, pulled from Git LFS, are present and are exactly
 # the files the promotion rule judged (files_sha256 in promotion.json).
