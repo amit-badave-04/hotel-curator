@@ -13,7 +13,7 @@ name: hotel-curator
 
 services:
   db:
-    image: postgres:16-alpine@sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36
+    image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     command: ["postgres", "-c", "listen_addresses="]
     network_mode: none
     environment:
